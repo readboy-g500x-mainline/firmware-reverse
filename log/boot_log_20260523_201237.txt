@@ -1,0 +1,335 @@
+[1310] -- portchange --
+[1370] -- reset --
+[1370] -- portchange --
+[1450] fastboot: processing commands
+[3072520] fastboot: download:0095f000
+[3072830] fastboot: boot
+[3072830] decompressing kernel image: start
+[3073340] decompressing kernel image: done
+[3073340] qcom,msm-id entry not found
+[3073340] Only one appended non-skales DTB, select it.
+[3073360] Updating device tree: start
+[3073370] Updating device tree: done
+[3073390] booting linux @ 0x40000000, ramdisk @ 0x43600000 (0), tags/device tree @ 0x43400000
+[3073390] Jumping to kernel via monitor
+[    0.000000] Booting Linux on physical CPU 0x0000000100 [0x410fd034]
+[    0.000000] Linux version 7.0.2-msm89x7 (lkno@archlinux-lkno) (aarch64-linux-gnu-gcc (GCC) 15.2.0, GNU ld (GNU Binutils) 2.46.0) #5 SMP PREEMPT Thu May 14 23:06:37 CST 2026
+[    0.000000] KASLR disabled due to lack of seed
+[    0.000000] Machine model: Readboy G500X
+[    0.000000] earlycon: msm_serial_dm0 at MMIO 0x00000000078b0000 (options '115200n8')
+[    0.000000] printk: legacy bootconsole [msm_serial_dm0] enabled
+[    0.000000] printk: debug: ignoring loglevel setting.
+[    0.000000] efi: UEFI not found.
+[    0.000000] OF: reserved mem: 0x000000008e400000..0x000000008e7fffff (4096 KiB) nomap non-reusable venus
+[    0.000000] OF: reserved mem: 0x0000000085b00000..0x00000000862fffff (8192 KiB) nomap non-reusable reserved@85b00000
+[    0.000000] OF: reserved mem: 0x0000000086300000..0x00000000863fffff (1024 KiB) nomap non-reusable smem@86300000
+[    0.000000] OF: reserved mem: 0x0000000086400000..0x00000000867fffff (4096 KiB) nomap non-reusable reserved@86400000
+[    0.000000] OF: reserved mem: 0x0000000086800000..0x000000008b7fffff (81920 KiB) nomap non-reusable mpss@86800000
+[    0.000000] OF: reserved mem: 0x0000000092100000..0x000000009227ffff (1536 KiB) nomap non-reusable rmtfs@92100000
+[    0.000000] OF: reserved mem: 0x000000008b800000..0x000000008c8fffff (17408 KiB) nomap non-reusable adsp
+[    0.000000] OF: reserved mem: 0x000000008c900000..0x000000008cffffff (7168 KiB) nomap non-reusable wcnss
+[    0.000000] cma: Reserved 16 MiB at 0x00000000fe800000
+[    0.000000] psci: probing for conduit method from DT.
+[    0.000000] psci: PSCIv1.0 detected in firmware.
+[    0.000000] psci: Using standard PSCI v0.2 function IDs
+[    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+[    0.000000] psci: SMC Calling Convention v1.0
+[    0.000000] psci: OSI mode supported.
+[    0.000000] psci: [Firmware Bug]: failed to set PC mode: -1
+[    0.000000] Zone ranges:
+[    0.000000]   DMA      [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000]   DMA32    empty
+[    0.000000]   Normal   empty
+[    0.000000] Movable zone start for each node
+[    0.000000] Early memory node ranges
+[    0.000000]   node   0: [mem 0x0000000040000000-0x0000000085afffff]
+[    0.000000]   node   0: [mem 0x0000000085b00000-0x000000008cffffff]
+[    0.000000]   node   0: [mem 0x000000008d000000-0x000000008e3fffff]
+[    0.000000]   node   0: [mem 0x000000008e400000-0x000000008e7fffff]
+[    0.000000]   node   0: [mem 0x000000008e800000-0x00000000920fffff]
+[    0.000000]   node   0: [mem 0x0000000092100000-0x000000009227ffff]
+[    0.000000]   node   0: [mem 0x0000000092280000-0x00000000ffffffff]
+[    0.000000] Initmem setup node 0 [mem 0x0000000040000000-0x00000000ffffffff]
+[    0.000000] percpu: Embedded 34 pages/cpu s98520 r8192 d32552 u139264
+[    0.000000] pcpu-alloc: s98520 r8192 d32552 u139264 alloc=34*4096
+[    0.000000] pcpu-alloc: [0] 0 [0] 1 [0] 2 [0] 3 [0] 4 [0] 5 [0] 6 [0] 7 
+[    0.000000] Detected VIPT I-cache on CPU0
+[    0.000000] CPU features: detected: ARM erratum 845719
+[    0.000000] alternatives: applying boot alternatives
+[    0.000000] Kernel command line: earlycon console=ttyMSM0,115200n8 ignore_loglevel clk_ignore_unused init=/bin/sh 
+[    0.000000] printk: log buffer data + meta data: 131072 + 458752 = 589824 bytes
+[    0.000000] Dentry cache hash table entries: 524288 (order: 10, 4194304 bytes, linear)
+[    0.000000] Inode-cache hash table entries: 262144 (order: 9, 2097152 bytes, linear)
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size adjusted to 3MB
+[    0.000000] software IO TLB: area num 8.
+[    0.000000] software IO TLB: SWIOTLB bounce buffer size roundup to 4MB
+[    0.000000] software IO TLB: mapped [mem 0x00000000fae00000-0x00000000fb200000] (4MB)
+[    0.000000] Built 1 zonelists, mobility grouping on.  Total pages: 786432
+[    0.000000] mem auto-init: stack:all(zero), heap alloc:off, heap free:off
+[    0.000000] SLUB: HWalign=64, Order=0-3, MinObjects=0, CPUs=8, Nodes=1
+[    0.000000] ftrace: allocating 44366 entries in 174 pages
+[    0.000000] ftrace: allocated 174 pages with 5 groups
+[    0.000000] rcu: Preemptible hierarchical RCU implementation.
+[    0.000000] 	Trampoline variant of Tasks RCU enabled.
+[    0.000000] 	Rude variant of Tasks RCU enabled.
+[    0.000000] 	Tracing variant of Tasks RCU enabled.
+[    0.000000] rcu: RCU calculated value of scheduler-enlistment delay is 30 jiffies.
+[    0.000000] RCU Tasks: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] RCU Tasks Rude: Setting shift to 3 and lim to 1 rcu_task_cb_adjust=1 rcu_task_cpu_ids=8.
+[    0.000000] NR_IRQS: 64, nr_irqs: 64, preallocated irqs: 0
+[    0.000000] Root IRQ handler: gic_handle_irq
+[    0.000000] rcu: srcu_init: Setting srcu_struct sizes based on contention.
+[    0.000000] arch_timer: cp15 timer running at 19.20MHz (virt).
+[    0.000000] clocksource: arch_sys_counter: mask: 0xffffffffffffff max_cycles: 0x46d987e47, max_idle_ns: 440795202767 ns
+[    0.000001] sched_clock: 56 bits at 19MHz, resolution 52ns, wraps every 4398046511078ns
+[    0.010987] Console: colour dummy device 80x25
+[    0.018683] Calibrating delay loop (skipped), value calculated using timer frequency.. 38.00 BogoMIPS (lpj=64000)
+[    0.023187] pid_max: default: 32768 minimum: 301
+[    0.034152] LSM support for eBPF active
+[    0.038347] Mount-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.041772] Mountpoint-cache hash table entries: 8192 (order: 4, 65536 bytes, linear)
+[    0.049845] VFS: Finished mounting rootfs on nullfs
+[    0.060361] rcu: Hierarchical SRCU implementation.
+[    0.061821] rcu: 	Max phase no-delay instances is 1000.
+[    0.067003] Timer migration: 1 hierarchy levels; 8 children per group; 1 crossnode level
+[    0.073219] EFI services will not be available.
+[    0.080692] smp: Bringing up secondary CPUs ...
+[    0.085507] Detected VIPT I-cache on CPU1
+[    0.085922] CPU1: Booted secondary processor 0x0000000000 [0x410fd034]
+[    0.087081] Detected VIPT I-cache on CPU2
+[    0.087425] CPU2: Booted secondary processor 0x0000000001 [0x410fd034]
+[    0.088594] Detected VIPT I-cache on CPU3
+[    0.088945] CPU3: Booted secondary processor 0x0000000002 [0x410fd034]
+[    0.090077] Detected VIPT I-cache on CPU4
+[    0.090433] CPU4: Booted secondary processor 0x0000000003 [0x410fd034]
+[    0.091557] Detected VIPT I-cache on CPU5
+[    0.091783] CPU5: Booted secondary processor 0x0000000101 [0x410fd034]
+[    0.092760] Detected VIPT I-cache on CPU6
+[    0.092951] CPU6: Booted secondary processor 0x0000000102 [0x410fd034]
+[    0.093916] Detected VIPT I-cache on CPU7
+[    0.094108] CPU7: Booted secondary processor 0x0000000103 [0x410fd034]
+[    0.094236] smp: Brought up 1 node, 8 CPUs
+[    0.166704] SMP: Total of 8 processors activated.
+[    0.170764] CPU: All CPU(s) started at EL1
+[    0.175558] CPU features: detected: 32-bit EL0 Support
+[    0.179558] CPU features: detected: 32-bit EL1 Support
+[    0.184655] CPU features: detected: CRC32 instructions
+[    0.189777] CPU features: detected: PMUv3
+[    0.194993] alternatives: applying system-wide alternatives
+[    0.201552] Memory: 2906472K/3145728K available (15040K kernel code, 2094K rwdata, 4100K rodata, 1984K init, 431K bss, 216184K reserved, 16384K cma-reserved)
+[    0.205999] devtmpfs: initialized
+[    0.231931] clocksource: jiffies: mask: 0xffffffff max_cycles: 0xffffffff, max_idle_ns: 6370867519511994 ns
+[    0.232031] posixtimers hash table entries: 4096 (order: 4, 65536 bytes, linear)
+[    0.240615] futex hash table entries: 2048 (131072 bytes on 1 NUMA nodes, total 128 KiB, linear).
+[    0.248651] 26800 pages in range for non-PLT usage
+[    0.248659] 518320 pages in range for PLT usage
+[    0.258161] DMI not present or invalid.
+[    0.269275] NET: Registered PF_NETLINK/PF_ROUTE protocol family
+[    0.271261] DMA: preallocated 512 KiB GFP_KERNEL|GFP_DMA pool for atomic allocations
+[    0.275780] audit: initializing netlink subsys (disabled)
+[    0.284039] audit: type=2000 audit(0.166:1): state=initialized audit_enabled=0 res=1
+[    0.285276] thermal_sys: Registered thermal governor 'step_wise'
+[    0.289093] cpuidle: using governor menu
+[    0.302992] NET: Registered PF_QIPCRTR protocol family
+[    0.306896] hw-breakpoint: found 6 breakpoint and 4 watchpoint registers.
+[    0.312015] ASID allocator initialised with 65536 entries
+[    0.331398] Internal error: synchronous external abort: 0000000096000210 [#1]  SMP
+Ö—Õ—ç5
+S - QC_IMAGE_VERSION_STRING=BOOT.BF.3.3-00206
+S - IMAGE_VARIANT_STRING=FAASANAZA
+S - OEM_IMAGE_VERSION_STRING=dslrjb-ARM
+S - Boot Config, 0x000000e1
+B -       246 - PBL, Start
+B -      2949 - bootable_media_detect_entry, Start
+B -    177166 - bootable_media_detect_success, Start
+B -    177171 - elf_loader_entry, Start
+B -    178955 - auth_hash_seg_entry, Start
+B -    179203 - auth_hash_seg_exit, Start
+B -    208198 - elf_segs_hash_verify_entry, Start
+B -    308493 - PBL, End
+B -    318542 - SBL1, Start
+B -    372954 - pm_device_init, Start
+B -    376309 - PON REASON:PM0:0x200020021 PM1:0x200020021 
+D -     26352 - pm_device_init, Delta
+B -    401166 - boot_flash_init, Start
+D -         0 - boot_flash_init, Dä∫jÇµ}ë…Ÿ…}•π•— Start
+B -    457683 - Manually set to USB500 mode
+B -    458445 - raw vbat: 3861, gain: -16
+B -    462227 - vbat: 3706
+B -    464606 - Battery good, bootup
+D -     13389 - pm_driver_init, Delta
+B -    471316 - vsense_init, Start
+D -         0 - vsense_init, Delta
+B -    478087 - DDR Training restore, Start
+D -       274 - DDR Training restore, Delta
+B -    493093 - clock_init, Start
+D -       152 - clock_init, Delta
+B -    493368 - Image Load, Start
+D -     86040 - QSEE Image Loaded, Delta - (1475036 Bytes)
+B -    579439 - Image Load, Start
+D -       274 - SEC Image Loaded, Delta - (2048 Bytes)
+B -    586759 - sbl1_efs_handle_cookies, Start
+D -       549 - sbl1_efs_handle_cookies, Delta
+B -    594536 - Image Load, Start
+D -     12597 - DEVCFG Image Loaded, Delta - (55444 Bytes)
+B -    607834 - Image Load, Start
+D -     20618 - RPM Image Loaded, Delta - (180844 Bytes)
+B -    628483 - Image Load, Start
+D -     52033 - APPSBL Image Loaded, Delta - (572640 Bytes)
+B -    680516 - QSEE Execution, Start
+D -       122 - QSEE Execution, Delta
+B -    686280 - USB D+ check, Start
+D -       732 - USB D+ check, Delta
+B -    692624 - SBL1, End
+D -    376461 - SBL1, Delta
+S - Flash Throughput, 26000 KB/s  (2289404 Bytes,  85118 us)
+S - DDR Frequency, 806 MHz
+S - Core 0 Frequency, 800 MHz
+Android Bootloader - UART_DM Initialized!!!
+[40] Qseecom Init Done in Appsbl
+[40] secure app region addr=0x85b00000 size=0x800000[50] TZ App region notif returned with status:0 addr:85b00000 size:8388608
+[50] TZ App log region register returned with status:0 addr:8f6a6000 size:4096
+[60] Qseecom TZ Init Done in Appsbl
+[70] Loading cmnlib done
+[80] <8>keymaster: "\"KEYMASTER Init \""
+[110] init_panel_data BOE_NS0_1200p_VIDEO_PANEL
+[120] <init_panel_data> panel_id = boe_ns0_1200p_video
+[120] <init_panel_data> panel_id = 5
+[190] jiyh: target_panel_reset: enable gpio: 24, reset gpio: 60, vio_gpio: 47, vci_gpio: 131
+[190]  target_panel_reset: pinfo->mipi.use_enable_gpio: 0
+[210] target_panel_reset: pinfo->is_avdd_en 1
+[1280] zdn_add mdss_dsi_panel_initialize in 
+[1280] zdn_add panel tx status 0 1 
+[1290] mdss_dsi_read_panel_signature:zdn_add  panel_signature 82790d.
+[1320] Panel CMD: command mode dma test failed
+[1320] 82790d Panel id:0x0 ret 0.
+[1360] Panel CMD: command mode dma test failed
+[1360] 82790d Panel id:0x0 ret 0.
+[1390] Panel CMD: command mode dma test failed
+[1400] 82790d Panel id:0x0 ret 0.
+[1400] mdss_dsi_read_panel_signature:zdn_add in response_value 0.
+[1400] zdn_add response_value 0 status 82790d 
+[1410] dsi panel init error
+[1640] target_backlight_ctrl in
+[1640] pwm ctrl enable=0
+[2110] <init_panel_data> switch(tp_id) tp_id = 1
+[2120] init_panel_data XZ_NT51021_1200p_VIDEO_PANEL from tp_id
+[2120] <init_panel_data> panel_id = xz_nt51021_1200p_video
+[2130] <init_panel_data> panel_id = 7
+[2190] jiyh: target_panel_reset: enable gpio: 24, reset gpio: 60, vio_gpio: 47, vci_gpio: 131
+[2200]  target_panel_reset: pinfo->mipi.use_enable_gpio: 1
+[2220] target_panel_reset: pinfo->is_avdd_en 0
+[3320] zdn_add mdss_dsi_panel_initialize in 
+[3320] zdn_add panel tx status 0 1 
+[3320] mdss_dsi_read_panel_signature:zdn_add  panel_signature 0.
+[3330] mdss_dsi_read_panel_signature:zdn_add in response_value 0.
+[3340] zdn_add response_value 0 status 0 
+[3440] mdss_dsi_panel_initialize status 0 
+[3520] target_backlight_ctrl in
+[3520] pwm ctrl enable=1
+[3550] <target_display_init> display init done, Go to save_display_panel_to_oem!!
+[3560] <get_oem_display_panel_from_supp_panels> display_panel:xz_nt51021_1200p_video
+[3560] <save_display_panel_to_oem> ret:7
+[3570] date:0x7d16
+[3570] psn:0xaa398760
+[3570] serialno:7d16aa398760
+[3580] Device is unlocked! Skipping verification...
+[3580] Your device has been unlocked and can't be trusted!
+[3590] <8>keymaster: "\"cmd_id=KEYMASTER_SET_ROT\""
+[3590] <8>keymaster: "\"cmd_id=KEYMASTER_GET_VERSION\""
+[3600] Authentication Key not yet programmed
+[3600] <8>keymaster: "\"QSEE_STOR_RPMB_NOT_PROVISIONED\""
+[3610] qcom,board-id in device tree is (12) not a multiple of (8)
+[3620] <8>keymaster: "\"cmd_id=KEYMASTER_MILESTONE_CALL\""
+[3620] Qseecom De-Init Done in Appsbl
+[3630] Channel alloc freed
+Android Bootloader - UART_DM Initialized!!!
+[0] welcome to lk
+
+[10] platform_init()
+[10] target_init()
+[20] MMC card: SLD64G (3.0, 06 2001), manufacturer: 88, OEM: 103, capacity: 61865984000 bytes
+[30] SDHC Running in HS400 mode
+[40] Done initialization of the card
+[40] Waiting for the RPM to populate smd channel table
+[40] lk2nd_init()
+[50] Booted @ 0x40008000, r0=0x0, r1=0x0, r2=0x43400000
+[50] MMU mapping mismatch @ 0x43400000: 0x43401c1e != 0x43400c1a
+[60] Found valid DTB with 883 bytes total
+[60] Command line from previous bootloader: lk2nd androidboot.emmc=true androidboot.verifiedbootstate=orange androidboot.veritymode=enforcing androidboot.keymaster=1 androidboot.serialno=7d16aa398760 androidboot.baseband=msm mdss_mdp.panel=1:dsi:0:qcom,mdss_dsi_xz_nt51021_video:1:none:cfg:single_dsi:ldo17_status=1
+[90] Detected device: Readboy G500X Tablet (compatible: readboy,g500x)
+[100] MDP continuous splash detected: pipe RGB_0, base: 0x90001000, stride: 3600, src: 1200x1920 (0,0), img: 1200x1920, out: 1200x1920 (0,0), format: 0x2243f (bpp: 3)
+[120] Display refresh: cmd mode: 0, auto refresh: 0 (sel: 0x1f20)
+[130] Registering wrapper bio devices...
+[140] Registering mmc_sdhci bio devices...
+[160] Error: Command timeout error
+[160] Failure getting OCR response from MMC Card
+[160] MMC card failed to respond, try for SD card
+[270] SD card: APPSD (0.0, 11 2025), manufacturer: 0, OEM: 3000, capacity: 134218776576 bytes
+[280] Done initialization of the card
+[280] block devices:
+[280]  | dev        | label           | size       | Leaf |
+[290]  | mmc2p1     |                 |     32 MiB | Yes  |
+[300]  | mmc2p0     |                 | 127968 MiB | Yes  |
+[300]  | mmc2       |                 | 128001 MiB |      |
+[310]  | wrp0p47    | lk2nd           |    512 KiB | Yes  |
+[310]  | wrp0p46    | userdata        |  52983 MiB | Yes  |
+[320]  | wrp0p45    | logdump         |     64 MiB | Yes  |
+[320]  | wrp0p44    | dpo             |      8 KiB | Yes  |
+[330]  | wrp0p43    | msadp           |    256 KiB | Yes  |
+[330]  | wrp0p42    | apdp            |    256 KiB | Yes  |
+[340]  | wrp0p41    | keymasterbak    |    256 KiB | Yes  |
+[340]  | wrp0p40    | keymaster       |    256 KiB | Yes  |
+[350]  | wrp0p39    | cmnlib64bak     |    256 KiB | Yes  |
+[350]  | wrp0p38    | cmnlib64        |    256 KiB | Yes  |
+[360]  | wrp0p37    | cmnlibbak       |    256 KiB | Yes  |
+[360]  | wrp0p36    | cmnlib          |    256 KiB | Yes  |
+[370]  | wrp0p35    | mcfg            |      4 MiB | Yes  |
+[370]  | wrp0p34    | syscfg          |    512 KiB | Yes  |
+[380]  | wrp0p33    | mdtp            |     32 MiB | Yes  |
+[390]  | wrp0p32    | dip             |   1024 KiB | Yes  |
+[390]  | wrp0p31    | mota            |    512 KiB | Yes  |
+[400]  | wrp0p30    | limits          |     32 KiB | Yes  |
+[400]  | wrp0p29    | oem             |    256 MiB | Yes  |
+[410]  | wrp0p28    | config          |     32 KiB | Yes  |
+[410]  | wrp0p27    | keystore        |    512 KiB | Yes  |
+[420]  | wrp0p26    | misc            |   1024 KiB | Yes  |
+[420]  | wrp0p25    | persist         |     32 MiB | Yes  |
+[430]  | wrp0p24    | cache           |    256 MiB | Yes  |
+[430]  | wrp0p23    | system          |   4608 MiB | Yes  |
+[440]  | wrp0p22    | devinfo         |   1024 KiB | Yes  |
+[440]  | wrp0p21    | recovery        |     64 MiB | Yes  |
+[450]  | wrp0p20    | boot            |     63 MiB | Yes  |
+[450]  | wrp0p19    | abootbak        |   1024 KiB | Yes  |
+[460]  | wrp0p18    | aboot           |   1024 KiB | Yes  |
+[460]  | wrp0p17    | splash          |     11 MiB | Yes  |
+[470]  | wrp0p16    | sec             |     16 KiB | Yes  |
+[480]  | wrp0p15    | fsg             |      1 MiB | Yes  |
+[480]  | wrp0p14    | DDR             |     32 KiB | Yes  |
+[490]  | wrp0p13    | modemst2        |      1 MiB | Yes  |
+[490]  | wrp0p12    | modemst1        |      1 MiB | Yes  |
+[500]  | wrp0p11    | dsp             |     16 MiB | Yes  |
+[500]  | wrp0p10    | devcfgbak       |    256 KiB | Yes  |
+[510]  | wrp0p9     | devcfg          |    256 KiB | Yes  |
+[510]  | wrp0p8     | tzbak           |      2 MiB | Yes  |
+[520]  | wrp0p7     | tz              |      2 MiB | Yes  |
+[520]  | wrp0p6     | rpmbak          |    512 KiB | Yes  |
+[530]  | wrp0p5     | rpm             |    512 KiB | Yes  |
+[530]  | wrp0p4     | sbl1bak         |    512 KiB | Yes  |
+[540]  | wrp0p3     | sbl1            |    512 KiB | Yes  |
+[540]  | wrp0p2     | ssd             |      8 KiB | Yes  |
+[550]  | wrp0p1     | fsc             |      1 KiB | Yes  |
+[550]  | wrp0p0     | modem           |     84 MiB | Yes  |
+[560]  | wrp0       |                 |  59000 MiB |      |
+[570] boot: Trying to boot from the file system...
+[570] boot: Bootable file system not found. Reverting to android boot.
+[580] ERROR: Invalid boot image header
+[580] ERROR: Could not do normal boot. Reverting to fastboot mode.
+[590] fastboot_init()
+[690] USB init ept @ 0x8f692000
+[710] udc_start()
+[840] -- reset --
+[850] -- portchange --
+[910] -- reset --
+[910] -- portchange --
+[990] fastboot: processing commands
