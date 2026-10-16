@@ -8,6 +8,7 @@
 # 用法:
 #   ./pack-firmware.sh                    # 输出 ./g500x-firmware-YYYYmmdd.tar.gz
 #   ./pack-firmware.sh /path/out.tar.gz   # 指定输出文件
+#   ./pack-firmware.sh --tree <目录>      # 不打包，直接写成目录树（用来更新仓库 firmware/）
 #   ALL_QCOM=1 ./pack-firmware.sh         # 连 qcom/ 下的通用固件也一起打包
 #
 # 打包内容:
@@ -24,7 +25,12 @@ FW=/usr/lib/firmware
 [ -d "$FW" ] || FW=/lib/firmware
 [ -d "$FW" ] || { echo "错误: 找不到固件目录 $FW" >&2; exit 1; }
 
-OUT="${1:-g500x-firmware-$(date +%Y%m%d).tar.gz}"
+OUT=""
+MODE=tar
+case "${1:-}" in
+    --tree) MODE=tree; OUT="${2:?--tree 后面要给目录}" ;;
+    *)      OUT="${1:-g500x-firmware-$(date +%Y%m%d).tar.gz}" ;;
+esac
 case "$OUT" in /*) ;; *) OUT="$PWD/$OUT" ;; esac
 
 # 有些固件（如 bluetooth/.bt_nv.bin）是 root 只读，需要 root 才能打包
@@ -74,11 +80,18 @@ while IFS= read -r f; do
     cp -a "$f" "$stage/firmware/$rel"
 done < "$tmp/final"
 
-# 6) 打包
-tar -C "$stage" -czf "$OUT" firmware
+# 6) 输出
+if [ "$MODE" = tree ]; then
+    rm -rf "$OUT"
+    mkdir -p "$OUT"
+    cp -a "$stage/firmware/." "$OUT/"
+    echo "已写入 $count 个文件 -> $OUT/"
+else
+    tar -C "$stage" -czf "$OUT" firmware
+    echo "已打包 $count 个文件"
+    echo "  -> $OUT  ($(du -h "$OUT" | cut -f1))"
+fi
 
-echo "已打包 $count 个文件"
-echo "  -> $OUT  ($(du -h "$OUT" | cut -f1))"
 echo
 echo "顶层分布:"
 sed 's#^/usr/lib/firmware/##' "$tmp/final" | sed 's#/.*##' \

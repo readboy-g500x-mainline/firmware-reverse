@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 #
-# install-firmware.sh —— 在新装的 Linux 上安装 G500X 设备固件。
+# install-firmware.sh —— 在新装的 Linux 上安装 G500X (MSM8937) 设备固件。
 #
 # 用法:
-#   sudo ./install-firmware.sh g500x-firmware.tar.gz   # 从 pack-firmware.sh 打出来的包安装
-#   sudo ./install-firmware.sh --dir /path/to/firmware # 从已解开的 firmware/ 目录安装
+#   sudo ./install-firmware.sh
+#       自动: 优先用仓库里的 <repo>/firmware/，没有就从 GitHub Release 下载
+#   sudo ./install-firmware.sh g500x-firmware.tar.gz    # 指定本地 tar 包
+#   sudo ./install-firmware.sh --dir /path/to/firmware  # 从已解开的目录
 #
 # 做的事:
 #   1. 把固件复制进 /usr/lib/firmware (Arch) 或 /lib/firmware
@@ -13,69 +15,88 @@
 #
 set -euo pipefail
 
+REPO_SLUG="readboy-g500x-mainline/firmware-reverse"
+RELEASE_URL="https://github.com/$REPO_SLUG/releases/latest/download/g500x-firmware.tar.gz"
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_FW="$(cd "$SCRIPT_DIR/.." 2>/dev/null && pwd)/firmware"
+
 usage() {
-    sed -n '3,11p' "$0"
+    sed -n '3,10p' "$0"
     exit "${1:-1}"
 }
 
-SRC=""
-TARBALL=""
+# ---------- 1. 解析参数（只校验，不干活）----------
+MODE=""
+VALUE=""
 case "${1:-}" in
-    --dir)
-        SRC="${2:?--dir 后面要给目录}"
-        [ -d "$SRC" ] || { echo "错误: 目录不存在: $SRC" >&2; exit 1; }
-        ;;
-    ""|-h|--help)
-        usage 0
-        ;;
-    *)
-        TARBALL="$1"
-        [ -f "$TARBALL" ] || { echo "错误: 找不到文件: $TARBALL" >&2; exit 1; }
-        ;;
+    --dir)  MODE=dir;  VALUE="${2:?--dir 后面要给目录}" ;;
+    ""|-h|--help) [ -z "${1:-}" ] && MODE=auto || usage 0 ;;
+    *)      MODE=tar;  VALUE="$1" ;;
 esac
+[ "$MODE" = dir ] && [ ! -d "$VALUE" ] && { echo "错误: 目录不存在: $VALUE" >&2; exit 1; }
+[ "$MODE" = tar ] && [ ! -f "$VALUE" ] && { echo "错误: 找不到文件: $VALUE" >&2; exit 1; }
 
-# 需要 root（在解包之前就切换，避免临时目录泄漏）
+# ---------- 2. 需要 root（在下载/解包之前切换，避免临时目录泄漏）----------
 if [ "$(id -u)" -ne 0 ]; then
     echo "需要 root 权限，使用 sudo 重新执行 ..."
     exec sudo -E bash "$0" "$@"
 fi
 
-TMP=""
-if [ -n "$TARBALL" ]; then
-    TMP="$(mktemp -d)"
-    trap 'rm -rf "$TMP"' EXIT
-    tar -xzf "$TARBALL" -C "$TMP"
-    SRC="$(find "$TMP" -maxdepth 3 -type d -name firmware -print -quit)"
-    [ -n "$SRC" ] || { echo "错误: 压缩包里没找到 firmware/ 目录" >&2; exit 1; }
-fi
+# ---------- 3. 解析固件来源 ----------
+SRC=""
+TMPROOT=""
+cleanup() { [ -n "$TMPROOT" ] && rm -rf "$TMPROOT"; }
+trap cleanup EXIT
 
+extract_tar() {
+    local tar="$1"
+    TMPROOT="$(mktemp -d)"
+    if [ ! -f "$tar" ]; then
+        command -v curl >/dev/null 2>&1 || { echo "错误: 需要 curl 才能下载固件" >&2; exit 1; }
+        tar="$TMPROOT/dl.tar.gz"
+        echo "下载固件: $1"
+        curl -fL --progress-bar "$1" -o "$tar" || { echo "错误: 下载失败" >&2; exit 1; }
+    fi
+    tar -xzf "$tar" -C "$TMPROOT"
+    SRC="$(find "$TMPROOT" -maxdepth 3 -type d -name firmware -print -quit)"
+    [ -n "$SRC" ] || { echo "错误: 包里没有 firmware/ 目录" >&2; exit 1; }
+}
+
+case "$MODE" in
+    dir)  SRC="$VALUE" ;;
+    tar)  extract_tar "$VALUE" ;;
+    auto)
+        if [ -d "$REPO_FW" ]; then
+            SRC="$REPO_FW"
+            echo "使用仓库固件目录: $SRC"
+        else
+            extract_tar "$RELEASE_URL"
+        fi
+        ;;
+esac
+
+# ---------- 4. 目标目录 ----------
 if [ -n "${FW_TARGET:-}" ]; then
-    # 测试用: FW_TARGET=/tmp/xxx sudo -E ./install-firmware.sh ...
-    TGT="$FW_TARGET"
-    mkdir -p "$TGT"
+    TGT="$FW_TARGET"; mkdir -p "$TGT"        # 测试用
 elif [ -d /usr/lib/firmware ]; then
     TGT=/usr/lib/firmware
 else
-    TGT=/lib/firmware
-    mkdir -p "$TGT"
+    TGT=/lib/firmware; mkdir -p "$TGT"
 fi
 
 n=$(find "$SRC" \( -type f -o -type l \) | wc -l)
 echo "固件来源: $SRC"
 echo "安装到  : $TGT"
 echo "文件数量: $n"
-echo
 
-# 权限规整（只动我们自己这份源）
+# ---------- 5. 权限规整 + 复制 ----------
 find "$SRC" -type d -exec chmod 755 {} +
 find "$SRC" -type f -exec chmod 644 {} +
-
-# 复制: -d 保留符号链接, -R 递归; 以 root 运行所以新文件属主是 root
 cp -dR "$SRC/." "$TGT/"
 
 echo "固件已安装到 $TGT"
 
-# 尽量让传感器立即生效
+# ---------- 6. 让传感器立即生效 ----------
 if command -v modprobe >/dev/null 2>&1; then
     modprobe -r qcom_sns_reg 2>/dev/null || true
     modprobe    qcom_sns_reg 2>/dev/null || true
