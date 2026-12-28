@@ -1,0 +1,44 @@
+From bbed01c7ca0f06b459f95f68c893397ccb9031fa Mon Sep 17 00:00:00 2001
+From: S_lkno <sxj2008731@outlook.com>
+Date: Mon, 28 Dec 2026 20:31:38 +0800
+Subject: [PATCH] input: goodix: force 1200x1920 range for Readboy G500X
+
+---
+ arch/arm64/boot/dts/qcom/msm8937-readboy-g500x.dts | 4 ++--
+ drivers/input/touchscreen/goodix.c                 | 5 +++--
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/arch/arm64/boot/dts/qcom/msm8937-readboy-g500x.dts b/arch/arm64/boot/dts/qcom/msm8937-readboy-g500x.dts
+index f8ea4f666..a6d662f9f 100644
+--- a/arch/arm64/boot/dts/qcom/msm8937-readboy-g500x.dts
++++ b/arch/arm64/boot/dts/qcom/msm8937-readboy-g500x.dts
+@@ -191,8 +191,8 @@ touchscreen@5d {
+ 		/* 精确指定硬件有效区域的原点和尺寸 */
+ 		touchscreen-min-x = <0>;
+ 		touchscreen-min-y = <0>;
+-		touchscreen-size-x = <1920>;
+-		touchscreen-size-y = <1200>;
++		touchscreen-size-x = <1200>;
++		touchscreen-size-y = <1920>;
+ 	};
+ };
+ 
+diff --git a/drivers/input/touchscreen/goodix.c b/drivers/input/touchscreen/goodix.c
+index f8798d11e..0bcd24898 100644
+--- a/drivers/input/touchscreen/goodix.c
++++ b/drivers/input/touchscreen/goodix.c
+@@ -1190,8 +1190,9 @@ static int goodix_configure_dev(struct goodix_ts_data *ts)
+ 		dev_err(&ts->client->dev,
+ 			"Invalid config (%d, %d, %d), using defaults\n",
+ 			ts->prop.max_x, ts->prop.max_y, ts->max_touch_num);
+-		ts->prop.max_x = GOODIX_MAX_WIDTH - 1;
+-		ts->prop.max_y = GOODIX_MAX_HEIGHT - 1;
++		/* Readboy G500X: force panel-aligned 1200x1920 touch range. */
++		ts->prop.max_x = 1200 - 1;
++		ts->prop.max_y = 1920 - 1;
+ 		ts->max_touch_num = GOODIX_MAX_CONTACTS;
+ 		input_abs_set_max(ts->input_dev,
+ 				  ABS_MT_POSITION_X, ts->prop.max_x);
+-- 
+2.56.1
+
